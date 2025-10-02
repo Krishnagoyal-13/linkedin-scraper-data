@@ -150,6 +150,59 @@ Job Search Scraping
 
    job_listings = job_search.search("Machine Learning Engineer") # returns the list of `Job` from the first page
 
+People Search (Potential Buyers)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+   from linkedin_scraper import PeopleSearch, actions
+   from selenium import webdriver
+
+   driver = webdriver.Chrome()
+   email = "some-email@email.address"
+   password = "password123"
+   actions.login(driver, email, password)
+
+   goods = [
+       "FASTENER PRODUCTS",
+       "HARDWARE PRODUCTS",
+       "HOUSE HOLD GOODS",
+       "ENGINEERING GOODS",
+       "CUSTOM PRODUCTS",
+   ]
+
+   titles = [
+       "Procurement Manager",
+       "Purchasing Manager",
+       "Tactical Purchasing Manager",
+       "Purchasing & Expediting Specialist",
+       "Procurement Manager – Construction",
+       "VP Purchasing (Hardware/Fasteners)",
+       "Procurement Manager – Instrument Manufacturing",
+       "Procurement Manager – Energy/Industrial",
+       "Category Manager – Indirect Procurement",
+       "Group Purchasing Manager",
+       "SVP Merchandising & Supplier Mgmt",
+       "EVP Purchasing",
+       "VP Global Sourcing",
+       "Corporate Purchasing Manager",
+       "Purchasing Agent",
+       "Director of Purchasing & Sourcing",
+       "Strategic Sourcing Manager",
+       "VP Supply Chain",
+       "EVP Supply Chain Mgmt / VP Purchasing",
+       "Supply Chain Director",
+       "Director of Purchasing",
+       "Senior Manager Sourcing",
+       "Director of Supply Chain Management",
+   ]
+
+   search = PeopleSearch(driver)
+   leads = search.search_potential_buyers(goods, titles, location="United States", page_limit=2)
+
+   for lead in leads:
+       print(f"{lead.name} | {lead.headline} | {lead.location} | {lead.profile_url}")
+
 Scraping sites where login is required first
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
